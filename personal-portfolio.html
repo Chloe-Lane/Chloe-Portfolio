@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16121c">
+  <meta name="description" content="How Chloe Lane B. Jose designed a responsive personal portfolio with HTML, CSS, and JavaScript.">
+  <title>Personal Portfolio Case Study | Chloe Lane B. Jose</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="shell case-header" id="top">
+    <a class="wordmark" href="index.html">Chloe<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#work">All work</a>
+    </nav>
+  </header>
+
+  <main class="shell case-study" id="main">
+    <article aria-labelledby="case-title">
+      <header class="case-intro">
+        <h1 id="case-title">Personal<br>portfolio</h1>
+        <p>A responsive home for my work and technical skills.</p>
+      </header>
+
+      <figure class="case-figure">
+        <img src="chloe-homepage-desktop.webp" alt="CHLOE homepage with an ivory introduction, Chloe’s portrait framed against iridescent fabric, and a plum About section."
+          width="1350" height="940" fetchpriority="high">
+        <figcaption>HTML · CSS · JavaScript</figcaption>
+      </figure>
+
+      <section class="case-section" aria-labelledby="challenge-title">
+        <h2 id="challenge-title">The challenge</h2>
+        <p>Give my work a clear home on any screen. I wanted visitors to find out what I study, see the work I’m building, and read about it comfortably on a phone.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="decisions-title">
+        <h2 id="decisions-title">Design decisions</h2>
+        <ul>
+          <li>Lead with my introduction and About section, then share my technical skills and selected work. The header links directly to each section.</li>
+          <li>Stack the introduction and hero image on phones. Keep them side by side when there’s room.</li>
+          <li>Frame my portrait with the iridescent photograph and keep the pointer effect optional. The site respects reduced-motion preferences.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="verification-title">
+        <h2 id="verification-title">What I checked</h2>
+        <p>An earlier version of the homepage scored <strong>99 on mobile</strong> and <strong>100 on desktop</strong> for performance in local Lighthouse tests. Both runs measured zero layout shift.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>Chloe Lane B. Jose</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
