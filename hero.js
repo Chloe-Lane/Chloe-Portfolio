@@ -10,8 +10,8 @@ function trackPointer(panel, properties) {
   function update() {
     frame = undefined;
     const bounds = panel.getBoundingClientRect();
-    const x = (point.clientX - bounds.left) / bounds.width;
-    const y = (point.clientY - bounds.top) / bounds.height;
+    const x = Math.min(1, Math.max(0, (point.clientX - bounds.left) / bounds.width));
+    const y = Math.min(1, Math.max(0, (point.clientY - bounds.top) / bounds.height));
 
     for (const [name, value] of Object.entries(properties)) {
       panel.style.setProperty(name, value(x, y));
@@ -37,16 +37,16 @@ function trackPointer(panel, properties) {
 }
 
 trackPointer(document.querySelector(".hero-visual"), {
-  "--light-x": (x) => `${x * 100}%`,
-  "--light-y": (_, y) => `${y * 100}%`,
+  "--light-x": (x) => `${8 + x * 84}%`,
+  "--light-y": (_, y) => `${8 + y * 84}%`,
 });
 
 trackPointer(document.querySelector(".hotel-graphic"), {
-  "--card-tilt-x": (_, y) => `${(0.5 - y) * 12}deg`,
-  "--card-tilt-y": (x) => `${(x - 0.5) * 14}deg`,
+  "--card-tilt-x": (_, y) => `${(0.5 - y) * 8}deg`,
+  "--card-tilt-y": (x) => `${(x - 0.5) * 10}deg`,
 });
 
-for (const control of document.querySelectorAll(".button, .theme-toggle")) {
+for (const control of document.querySelectorAll(".button, .theme-toggle, .project-link, .case-index a, .hotel-details summary")) {
   control.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "touch") control.dataset.touchPressed = "";
   });

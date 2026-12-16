@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f0eb">
+  <meta name="theme-color" content="#f7f2ed">
   <meta name="description" content="Chloe Lane B. Jose, fourth-year Computer Engineering student at Holy Angel University. Explore her portfolio, technical skills, and interests.">
   <title>Chloe Lane B. Jose | Computer Engineering Portfolio</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -30,12 +30,12 @@
   <main id="main">
     <section class="shell hero" aria-labelledby="intro-title">
       <div class="hero-copy">
-        <p class="eyebrow">Computer Engineering · Holy Angel University</p>
-        <h1 id="intro-title">Chloe Lane<br><span>B. Jose</span></h1>
-        <p class="hero-description">I build websites and explore how design and code shape the way people use software.</p>
+        <p class="eyebrow">Chloe Lane B. Jose · Portfolio</p>
+        <h1 id="intro-title">I design &amp; build <em>websites.</em></h1>
+        <p class="hero-description">I’m a fourth-year Computer Engineering student at Holy Angel University with a focus on frontend development.</p>
         <div class="hero-actions">
-          <a class="button" href="#work">Explore my work <span class="link-arrow" aria-hidden="true">↘</span></a>
-          <a class="hero-about-link" href="#about">About me</a>
+          <a class="button" href="#work">Explore my work <span class="link-arrow" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#about">About me</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -48,37 +48,35 @@
         </figure>
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="portrait-grid" aria-hidden="true"></div>
-        <div class="portrait-orbit" aria-hidden="true"></div>
       </div>
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="shell about-layout">
         <div class="about-heading">
-          <h2 id="about-title">About me</h2>
+          <h2 id="about-title">About me<span>.</span></h2>
           <dl class="education">
             <dt>Education</dt>
             <dd>Holy Angel University<span>Fourth-year Computer Engineering student</span></dd>
           </dl>
         </div>
         <div class="about-copy">
-          <p class="about-lead">I’m curious about how computers work and what I can build with them.</p>
-          <p>I chose Computer Engineering because I wanted to understand computers and learn to make websites and games. Seeing an idea turn into something that works is still my favorite part of building.</p>
-          <p>During my on-the-job training (OJT), I built a hotel website independently. Visitors can check room availability, learn about the hotel, and ask an AI assistant for help using the site.</p>
-          <p>I especially enjoy frontend development because it lets me design and refine how a website feels to use. I care about the little details, from how content is arranged to how an interaction responds. Those choices add up, even when visitors don’t notice them individually.</p>
+          <p class="about-lead">I’m curious about how computers work and how people use what I build.</p>
+          <p>I chose Computer Engineering to understand computers and learn to make websites and games. Frontend development is my favorite part because I get to refine how a page reads, responds, and feels across screens.</p>
+          <p>During my on-the-job training, I built a hotel website independently. Visitors can check room availability, learn about the hotel, and get help from an AI assistant.</p>
         </div>
       </div>
     </section>
 
     <section class="shell section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Technical skills</h2>
+      <h2 id="skills-title">Technical skills<span>.</span></h2>
       <dl class="skills">
         <div>
-          <dt><span class="skill-symbol" aria-hidden="true">&lt;/&gt;</span>Web development</dt>
+          <dt><span class="skill-symbol skill-symbol-web" aria-hidden="true"></span>Web development</dt>
           <dd><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd>
         </div>
         <div>
-          <dt><span class="skill-symbol" aria-hidden="true">&gt;_</span>Programming</dt>
+          <dt><span class="skill-symbol skill-symbol-code" aria-hidden="true">&gt;_</span>Programming</dt>
           <dd><ul><li>Python</li><li>Java</li><li>C++</li></ul></dd>
         </div>
         <div>
@@ -89,35 +87,38 @@
     </section>
 
     <section class="shell section work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
+      <h2 id="work-title">Selected work<span>.</span></h2>
       <div class="project-grid">
         <article class="project">
           <div class="project-preview">
-            <img class="project-image" src="chloe-homepage-desktop.webp" alt="" width="1350" height="940" loading="lazy">
+            <img class="project-image" src="chloe-redesign-desktop.webp" alt="" width="1280" height="760" loading="lazy">
           </div>
           <div class="project-copy">
             <p class="eyebrow">Web development · UI design</p>
             <h3>Personal portfolio</h3>
             <p>A responsive home for my projects, interests, and technical skills.</p>
-            <a class="project-link" href="personal-portfolio.html">Read the case study <span class="link-arrow" aria-hidden="true">↗</span></a>
+            <a class="project-link" href="personal-portfolio.html">Read the case study <span class="link-arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="project hotel-project">
           <div class="hotel-graphic" aria-hidden="true">
             <div class="hotel-card">
               <span class="hotel-key"></span>
-              <span class="hotel-card-line"></span>
+              <span class="hotel-card-label">Guest access</span>
             </div>
           </div>
           <div class="project-copy">
             <p class="eyebrow">On-the-job training project</p>
             <h3>Hotel website</h3>
             <p>I built a website that helps guests plan a stay and find answers about the hotel.</p>
-            <ul class="hotel-features">
-              <li><span class="feature-symbol feature-calendar" aria-hidden="true"></span>Check room availability</li>
-              <li><span class="feature-symbol feature-info" aria-hidden="true">i</span>Explore hotel information</li>
-              <li><span class="feature-symbol feature-chat" aria-hidden="true"></span>Get help from an AI assistant</li>
-            </ul>
+            <details class="hotel-details">
+              <summary>Explore hotel features</summary>
+              <ul class="hotel-features">
+                <li><span class="feature-symbol feature-calendar" aria-hidden="true"></span>Check room availability</li>
+                <li><span class="feature-symbol feature-info" aria-hidden="true">i</span>Explore hotel information</li>
+                <li><span class="feature-symbol feature-chat" aria-hidden="true"></span>Get help from an AI assistant</li>
+              </ul>
+            </details>
           </div>
         </article>
       </div>

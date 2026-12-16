@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f0eb">
+  <meta name="theme-color" content="#f7f2ed">
   <meta name="description" content="How Chloe Lane B. Jose designed a responsive personal portfolio with HTML, CSS, and JavaScript.">
   <title>Personal Portfolio Case Study | Chloe Lane B. Jose</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -11,49 +11,74 @@
   <script src="hero.js" defer></script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="case-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="shell case-header" id="top">
-    <a class="wordmark" href="index.html">Chloe<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html#work">All work</a>
-    </nav>
-    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
-      <span class="theme-icon" aria-hidden="true"></span>
-    </button>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html">Chloe<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work"><span aria-hidden="true">← </span>All work</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
   <main class="shell case-study" id="main">
     <article aria-labelledby="case-title">
       <header class="case-intro">
-        <h1 id="case-title">Personal<br>portfolio</h1>
-        <p>A responsive home for my work and technical skills.</p>
+        <p class="eyebrow">Case study · Web development</p>
+        <div class="case-opening">
+          <h1 id="case-title">Personal <em>portfolio.</em></h1>
+          <div class="case-summary">
+            <p>A responsive home for my work and technical skills.</p>
+            <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+        </div>
       </header>
 
+      <nav class="case-index" aria-label="In this case study">
+        <a href="#challenge">Challenge</a>
+        <a href="#decisions">Design decisions</a>
+        <a href="#verification">Testing</a>
+      </nav>
+
       <figure class="case-figure">
-        <img src="chloe-homepage-desktop.webp" alt="CHLOE homepage with an ivory introduction, a studio-style portrait of Chloe with a plum backdrop, and the About section below."
-          width="1350" height="940" fetchpriority="high">
-        <figcaption>HTML · CSS · JavaScript</figcaption>
+        <div class="case-image-stage">
+          <img src="chloe-redesign-desktop.webp" alt="Desktop homepage with the introduction and portrait side by side."
+            width="1280" height="760" fetchpriority="high">
+          <img src="chloe-redesign-mobile.webp" alt="Mobile homepage with the introduction and portrait stacked vertically."
+            width="390" height="740">
+        </div>
+        <figcaption>The redesigned homepage on desktop and mobile</figcaption>
       </figure>
 
-      <section class="case-section" aria-labelledby="challenge-title">
+      <section class="case-section" id="challenge" aria-labelledby="challenge-title">
         <h2 id="challenge-title">The challenge</h2>
         <p>Give my work a clear home on any screen. I wanted visitors to find out what I study, see the work I’m building, and read about it comfortably on a phone.</p>
       </section>
 
-      <section class="case-section" aria-labelledby="decisions-title">
+      <section class="case-section" id="decisions" aria-labelledby="decisions-title">
         <h2 id="decisions-title">Design decisions</h2>
-        <ul>
-          <li>Lead with my introduction and About section, then share my technical skills and selected work. The header links directly to each section.</li>
-          <li>Stack the introduction and hero image on phones. Keep them side by side when there’s room.</li>
-          <li>Pair my studio-style portrait with iridescent fabric and fine grid lines. Keep the pointer and hover effects optional for visitors who prefer reduced motion.</li>
-        </ul>
+        <dl class="decisions">
+          <div><dt>Give visitors a direct route to the work</dt><dd>The header links to About, Skills, and Work. The hero also offers a shortcut to the projects.</dd></div>
+          <div><dt>Make the introduction fit the screen</dt><dd>The copy and portrait sit side by side when there’s room and stack on phones.</dd></div>
+          <div><dt>Use motion to support the artwork</dt><dd>I paired my portrait with iridescent fabric and fine grid lines. The pointer and hover effects respect reduced-motion preferences.</dd></div>
+        </dl>
       </section>
 
-      <section class="case-section" aria-labelledby="verification-title">
+      <section class="case-section" id="verification" aria-labelledby="verification-title">
         <h2 id="verification-title">What I checked</h2>
-        <p>An earlier version of the homepage scored <strong>99 on mobile</strong> and <strong>100 on desktop</strong> for performance in local Lighthouse tests. Both runs measured zero layout shift.</p>
+        <div>
+          <p>I tested an earlier version of the homepage locally with Lighthouse. Both runs measured zero layout shift.</p>
+          <dl class="metrics">
+            <div><dt>Mobile performance</dt><dd>99</dd></div>
+            <div><dt>Desktop performance</dt><dd>100</dd></div>
+          </dl>
+        </div>
       </section>
+      <a class="button case-back" href="index.html#work"><span class="link-arrow" aria-hidden="true">←</span> Back to selected work</a>
     </article>
   </main>
 
