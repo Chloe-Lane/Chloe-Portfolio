@@ -1,12 +1,35 @@
 :root {
-  color-scheme: dark;
-  --background: #16121c;
-  --panel: #211a2a;
-  --ink: #fff5ee;
-  --muted: #d0c2d4;
-  --accent: #f1bce5;
-  --line: #4a3a53;
+  color-scheme: light;
+  --background: #f7f0eb;
+  --panel: #eee2df;
+  --ink: #291c2b;
+  --muted: #624d61;
+  --accent: #792a59;
+  --line: #cdbdc7;
+  --about-background: #25182a;
+  --about-ink: #fff5ee;
+  --about-muted: #e1ccdc;
+  --about-line: #755c73;
+  --about-accent: #f1c4df;
+  --button-background: #25182a;
+  --button-ink: #fff5ee;
+  --photo-border: #f7f0eb;
   --display: Georgia, 'Times New Roman', serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #18121b;
+  --panel: #2a1e2d;
+  --ink: #fff5ee;
+  --muted: #d7c4d4;
+  --accent: #f1bce5;
+  --line: #6a5169;
+  --about-background: #342139;
+  --about-line: #94718b;
+  --button-background: #f1c4df;
+  --button-ink: #25182a;
+  --photo-border: #ddc7d5;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -18,16 +41,6 @@ body {
 }
 .home {
   --gutter: clamp(1rem, 3vw, 3.5rem);
-  --background: #f7f0eb;
-  --panel: #eee2df;
-  --ink: #291c2b;
-  --muted: #624d61;
-  --accent: #792a59;
-  --line: #cdbdc7;
-  --dark-panel: #25182a;
-  --dark-text: #fff5ee;
-  --pink: #f1c4df;
-  color-scheme: light;
 }
 a { color: inherit; text-underline-offset: .25em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
@@ -57,6 +70,28 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .header-inner nav a { color: var(--muted); }
 .header-inner nav a:hover, .header-inner nav a:focus-visible { color: var(--ink); }
 .header-inner nav a:hover, .site-footer a:hover { text-decoration: underline; }
+.theme-toggle:not([hidden]) { display: inline-grid; }
+.theme-toggle {
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--panel); }
+.theme-icon {
+  width: 1rem;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-toggle[aria-pressed="true"] .theme-icon { transform: rotate(180deg); }
 .wordmark {
   font: bold 1.65rem/1 var(--display);
   letter-spacing: -.06em;
@@ -92,8 +127,8 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   padding: .55rem 1.3rem;
   min-height: 3rem;
   border-radius: .25rem;
-  color: var(--dark-text);
-  background: var(--dark-panel);
+  color: var(--button-ink);
+  background: var(--button-background);
   font-weight: 650;
   text-decoration: none;
 }
@@ -107,7 +142,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   min-width: 0;
   padding: clamp(.8rem, 3.4vw, 3.4rem);
   overflow: hidden;
-  background: var(--dark-panel);
+  background: var(--about-background);
 }
 
 .hero-art {
@@ -140,7 +175,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   width: min(76%, 30rem);
   margin: 0;
   padding: clamp(.3rem, .8vw, .65rem);
-  background: var(--background);
+  background: var(--photo-border);
 }
 .hero-portrait {
   display: block;
@@ -203,8 +238,8 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
 .about {
   padding-block: clamp(2.25rem, 5vw, 4.75rem);
   border: 0;
-  color: var(--dark-text);
-  background: var(--dark-panel);
+  color: var(--about-ink);
+  background: var(--about-background);
 }
 .about-layout {
   display: grid;
@@ -212,20 +247,20 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
   gap: clamp(1.5rem, 4vw, 5.25rem);
 }
 .about + .section { border-top: 0; }
-.education { max-width: 24rem; margin-top: clamp(1.25rem, 4vw, 2.4rem); padding-top: .8rem; border-top: 1px solid #755c73; }
+.education { max-width: 24rem; margin-top: clamp(1.25rem, 4vw, 2.4rem); padding-top: .8rem; border-top: 1px solid var(--about-line); }
 .education dt {
   display: flex;
   align-items: center;
   gap: .45rem;
   margin-bottom: .25rem;
-  color: var(--pink);
+  color: var(--about-accent);
   font-size: .8rem;
   font-weight: 650;
 }
 .education dd { font-weight: 650; }
-.education dd span { display: block; color: #e1ccdc; font-size: .9rem; font-weight: 400; }
-.about-copy { max-width: 64ch; color: #e1ccdc; font-size: clamp(1rem, 1.7vw, 1.08rem); }
-.about-lead { max-width: 26ch; color: var(--dark-text); font: 400 clamp(1.65rem, 3.25vw, 3.2rem)/1.08 var(--display); letter-spacing: -.04em; }
+.education dd span { display: block; color: var(--about-muted); font-size: .9rem; font-weight: 400; }
+.about-copy { max-width: 64ch; color: var(--about-muted); font-size: clamp(1rem, 1.7vw, 1.08rem); }
+.about-lead { max-width: 26ch; color: var(--about-ink); font: 400 clamp(1.65rem, 3.25vw, 3.2rem)/1.08 var(--display); letter-spacing: -.04em; }
 .about-copy p + p { margin-top: .85rem; }
 .skills {
   display: grid;
@@ -261,10 +296,11 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
 .case-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 3.1rem;
+  gap: 1rem;
+  min-height: 3.75rem;
   border-bottom: 1px solid var(--line);
 }
+.case-header nav { margin-left: auto; }
 .case-header nav a { display: inline-block; padding: .55rem .15rem; color: var(--accent); text-decoration: none; }
 .case-header nav a:hover { text-decoration: underline; }
 .case-study { padding-block: clamp(1.3rem, 5vw, 3.8rem) clamp(2.5rem, 7vw, 5rem); }
@@ -292,6 +328,7 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
 @media (max-width: 47rem) {
   .shell { width: calc(100% - 2rem); }
   .header-inner, .site-footer { min-height: 4rem; }
+  .header-inner { gap: .5rem; }
   .hero, .about-layout, .skills, .project-grid { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 1.85rem; padding-block: 2.5rem; }
   .hero h1 { font-size: clamp(3.4rem, 12vw, 5.5rem); }
@@ -310,6 +347,10 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
   .button, .project-link, .header-inner nav a {
     transition: background-color 180ms ease, color 180ms ease;
   }
+  body, .project, .about, .theme-toggle {
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+  .theme-icon { transition: transform 220ms ease; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

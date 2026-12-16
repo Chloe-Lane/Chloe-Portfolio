@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16121c">
+  <meta name="theme-color" content="#f7f0eb">
   <meta name="description" content="Chloe Lane B. Jose, fourth-year Computer Engineering student at Holy Angel University. Explore her portfolio, technical skills, and interests.">
   <title>Chloe Lane B. Jose | Computer Engineering Portfolio</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="hero.js" defer></script>
 </head>
@@ -20,6 +21,9 @@
         <a href="#skills">Skills</a>
         <a href="#work">Work</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
@@ -58,7 +62,7 @@
         <div class="about-copy">
           <p class="about-lead">I’m curious about how computers work and what I can build with them.</p>
           <p>I chose Computer Engineering because I wanted to understand computers and learn to make websites and games. Seeing an idea turn into something that works is still my favorite part of building.</p>
-          <p>One project I’m proud of is a hotel website I built independently. Visitors can check room availability, learn about the hotel, and ask an AI assistant for help using the site.</p>
+          <p>During my on-the-job training (OJT), I built a hotel website independently. Visitors can check room availability, learn about the hotel, and ask an AI assistant for help using the site.</p>
           <p>I especially enjoy frontend development because it lets me design and refine how a website feels to use. I care about the little details, from how content is arranged to how an interaction responds. Those choices add up, even when visitors don’t notice them individually.</p>
         </div>
       </div>
@@ -98,7 +102,7 @@
         </article>
         <article class="project hotel-project">
           <div class="project-copy">
-            <p class="eyebrow">Independent project</p>
+            <p class="eyebrow">On-the-job training project</p>
             <h3>Hotel website</h3>
             <p>I built a website that helps guests plan a stay and find answers about the hotel.</p>
             <ul class="hotel-features">
