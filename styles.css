@@ -16,11 +16,14 @@
   --art-ink: #eeeafa;
   --art-line: #e7d4fa70;
   --art-highlight: #e4f1ac;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --spotlight-peak: .54;
   --display: Georgia, 'Times New Roman', serif;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --spotlight-peak: .41;
   --background: #18121b;
   --panel: #2a1e2d;
   --ink: #fff5ee;
@@ -31,6 +34,18 @@
   --about-line: #94718b;
   --button-background: #f1c4df;
   --button-ink: #25182a;
+}
+
+@property --light-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 62%;
+}
+
+@property --light-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 35%;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -69,8 +84,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .header-inner nav { display: flex; gap: clamp(.8rem, 3vw, 2.4rem); }
 .header-inner nav a, .site-footer a { padding-block: .65rem; text-decoration: none; }
 .header-inner nav a { color: var(--muted); }
-.header-inner nav a:hover, .header-inner nav a:focus-visible { color: var(--ink); }
-.header-inner nav a:hover, .site-footer a:hover { text-decoration: underline; }
+.header-inner nav a:focus-visible { color: var(--ink); }
 .theme-toggle:not([hidden]) { display: inline-grid; }
 .theme-toggle {
   place-items: center;
@@ -84,7 +98,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   color: var(--ink);
   cursor: pointer;
 }
-.theme-toggle:hover { background: var(--panel); }
 .theme-icon {
   width: 1rem;
   aspect-ratio: 1;
@@ -121,7 +134,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.65rem; margin-top: 1.6rem; }
 .hero-about-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-.hero-about-link:hover { color: var(--accent); }
 .button {
   display: inline-flex;
   align-items: center;
@@ -134,7 +146,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   font-weight: 650;
   text-decoration: none;
 }
-.button:hover { background: var(--accent); }
 .link-arrow { display: inline-block; text-decoration: none; }
 
 .hero-visual {
@@ -172,7 +183,8 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .hero-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--light-x, 62%) var(--light-y, 35%), #fff0f894, transparent 34%);
+  background: radial-gradient(circle at var(--light-x, 62%) var(--light-y, 35%), #fff0f8a6, #fff0f847 18%, transparent 54%);
+  opacity: .16;
   mix-blend-mode: screen;
   pointer-events: none;
 }
@@ -330,7 +342,6 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
   margin-top: .85rem;
   color: var(--accent);
 }
-.project-link:hover { color: var(--ink); }
 
 .about {
   padding-block: clamp(2.25rem, 5vw, 4.75rem);
@@ -424,7 +435,6 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
 }
 .case-header nav { margin-left: auto; }
 .case-header nav a { display: inline-block; padding: .55rem .15rem; color: var(--accent); text-decoration: none; }
-.case-header nav a:hover { text-decoration: underline; }
 .case-study { padding-block: clamp(1.3rem, 5vw, 3.8rem) clamp(2.5rem, 7vw, 5rem); }
 .case-intro h1 {
   font: 700 clamp(2.7rem, 10.8vw, 6.25rem)/.92 var(--display);
@@ -458,29 +468,87 @@ h3 { margin-block: .35rem .55rem; font: 400 clamp(1.9rem, 4vw, 2.8rem)/1 var(--d
   .hero-visual { aspect-ratio: 6 / 5; }
 }
 
+@media (hover: hover) {
+  .header-inner nav a:hover { color: var(--ink); }
+  .header-inner nav a:hover, .site-footer a:hover, .case-header nav a:hover { text-decoration: underline; }
+  .theme-toggle:hover { background: var(--panel); }
+  .hero-about-link:hover { color: var(--accent); }
+  .button:hover { background: var(--accent); }
+  .project-link:hover { color: var(--ink); }
+}
+
+.button:is(:active, [data-touch-pressed]) { background-color: var(--accent); }
+.theme-toggle:is(:active, [data-touch-pressed]) { background-color: var(--panel); }
+.button, .theme-toggle { touch-action: manipulation; }
+.hero-about-link:active, .project-link:active, .header-inner nav a:active,
+.site-footer a:active, .case-header nav a:active { opacity: .72; }
+
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.home) { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
   @keyframes enter-hero {
     from { opacity: 0; transform: translateY(.8rem); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .hero-copy { animation: enter-hero 480ms ease-out both; }
-  .hero-visual { animation: enter-hero 660ms 80ms ease-out both; }
-  .button, .project-link, .header-inner nav a {
-    transition: background-color 180ms ease, color 180ms ease;
+  @keyframes enter-about {
+    from { opacity: .65; translate: 0 .55rem; }
+    to { opacity: 1; translate: 0 0; }
   }
-  body, .project, .about, .theme-toggle {
+  @keyframes enter-skill {
+    from { opacity: .72; scale: .965; }
+    to { opacity: 1; scale: 1; }
+  }
+  @keyframes enter-work {
+    from { scale: 1.035; }
+    to { scale: 1; }
+  }
+  @keyframes enter-case-heading {
+    from { opacity: .5; }
+    to { opacity: 1; }
+  }
+  .hero-copy { animation: enter-hero 390ms var(--ease-out) both; }
+  .hero-visual { animation: enter-hero 480ms 65ms var(--ease-out) both; }
+  .about-heading.motion-enter, .about-copy.motion-enter { animation: enter-about 380ms var(--ease-out); }
+  .skills > .motion-enter { animation: enter-skill 300ms var(--ease-out) both; }
+  .project-preview.motion-enter .project-image, .hotel-graphic.motion-enter .hotel-card,
+  .case-figure.motion-enter img { animation: enter-work 420ms var(--ease-out); }
+  .case-section.motion-enter h2 { animation: enter-case-heading 240ms var(--ease-out); }
+  .button, .project-link, .header-inner nav a, .hero-about-link, .site-footer a, .case-header nav a {
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+      transform 180ms var(--ease-out), opacity 140ms var(--ease-out);
+  }
+  body, .project, .about {
     transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   }
-  .theme-icon { transition: transform 220ms ease; }
-  .hotel-card, .link-arrow { transition: transform 280ms ease; }
-  .button:is(:hover, :focus-visible) .link-arrow { transform: translate(.12rem, .12rem); }
-  .project-link:is(:hover, :focus-visible) .link-arrow { transform: translate(.12rem, -.12rem); }
-  .hotel-project:hover .hotel-card { transform: translateY(-.22rem) rotate(-10deg); }
+  .theme-toggle { transition: background-color 160ms var(--ease-out), transform 180ms var(--ease-out); }
+  .theme-icon, .link-arrow { transition: transform 200ms var(--ease-out); }
+  :is(.button, .theme-toggle):is(:active, [data-touch-pressed]) {
+    transform: scale(.97);
+    transition-duration: 95ms;
+  }
+  .button:focus-visible .link-arrow { transform: translate(.12rem, .12rem); }
+  .project-link:focus-visible .link-arrow { transform: translate(.12rem, -.12rem); }
+}
+
+@media (min-width: 47.01rem) and (prefers-reduced-motion: no-preference) {
+  .skills > .motion-enter:nth-child(2) { animation-delay: 45ms; }
+  .skills > .motion-enter:nth-child(3) { animation-delay: 90ms; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-photo, .project-image { transition: transform 420ms ease; }
+  .hero-photo, .project-image { transition: transform 380ms var(--ease-out); }
   .hero-visual:hover .hero-photo { transform: scale(1.045); }
   .project:has(.project-link:is(:hover, :focus-visible)) .project-image { transform: scale(1.04); }
+  .button:hover .link-arrow { transform: translate(.12rem, .12rem); }
+  .project-link:hover .link-arrow { transform: translate(.12rem, -.12rem); }
+  .hero-glow {
+    transition: --light-x 155ms var(--ease-out), --light-y 155ms var(--ease-out),
+      opacity 240ms var(--ease-out);
+  }
+  .hero-visual[data-pointer-active] .hero-glow { opacity: var(--spotlight-peak); }
+  .hotel-card {
+    transform: perspective(440px) rotateX(var(--card-tilt-x, 0deg))
+      rotateY(var(--card-tilt-y, 0deg)) rotate(-14deg);
+    transition: transform 360ms var(--ease-out);
+  }
+  .hotel-graphic[data-pointer-active] .hotel-card { transition-duration: 130ms; }
 }
