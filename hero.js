@@ -36,11 +36,6 @@ function trackPointer(panel, properties) {
   pointerMotion.addEventListener("change", reset);
 }
 
-trackPointer(document.querySelector(".hero-visual"), {
-  "--light-x": (x) => `${8 + x * 84}%`,
-  "--light-y": (_, y) => `${8 + y * 84}%`,
-});
-
 trackPointer(document.querySelector(".hotel-graphic"), {
   "--card-tilt-x": (_, y) => `${(0.5 - y) * 8}deg`,
   "--card-tilt-y": (x) => `${(x - 0.5) * 10}deg`,
@@ -66,7 +61,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   }, { rootMargin: "0px 0px -5% 0px" });
 
   const sections = document.querySelectorAll(
-    ".about-heading, .about-copy, .skills > div, .project-preview, .hotel-graphic, .case-figure, .case-section"
+    ".story-photo, .project-preview, .hotel-graphic, .case-figure, .case-section"
   );
   for (const section of sections) {
     // Content already visible on load or on an anchor jump stays still.
@@ -75,3 +70,4 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     }
   }
 }
+

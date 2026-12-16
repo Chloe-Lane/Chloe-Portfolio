@@ -30,24 +30,18 @@
   <main id="main">
     <section class="shell hero" aria-labelledby="intro-title">
       <div class="hero-copy">
-        <p class="eyebrow">Chloe Lane B. Jose · Portfolio</p>
-        <h1 id="intro-title">I design &amp; build <em>websites.</em></h1>
+        <p class="hero-role">Frontend development &amp; design</p>
+        <h1 id="intro-title">Chloe Lane <em>B. Jose</em></h1>
         <p class="hero-description">I’m a fourth-year Computer Engineering student at Holy Angel University with a focus on frontend development.</p>
         <div class="hero-actions">
-          <a class="button" href="#work">Explore my work <span class="link-arrow" aria-hidden="true">↓</span></a>
+          <a class="button" href="#work">View My Work <span class="link-arrow" aria-hidden="true">↓</span></a>
           <a class="text-link" href="#about">About me</a>
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-art" aria-hidden="true">
-          <!-- Photo by Rafael Minguet Delgado via Pexels (photo 36315456). -->
-          <img class="hero-photo" src="iridescent-fabric.webp" alt="" width="1200" height="800">
-        </div>
         <figure class="portrait-frame">
           <img class="hero-portrait" src="chloe-editorial-portrait.jpg" alt="Portrait of Chloe Lane B. Jose" width="1122" height="1402" fetchpriority="high">
         </figure>
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="portrait-grid" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -55,15 +49,19 @@
       <div class="shell about-layout">
         <div class="about-heading">
           <h2 id="about-title">About me<span>.</span></h2>
-          <dl class="education">
-            <dt>Education</dt>
-            <dd>Holy Angel University<span>Fourth-year Computer Engineering student</span></dd>
-          </dl>
-        </div>
-        <div class="about-copy">
           <p class="about-lead">I’m curious about how computers work and how people use what I build.</p>
-          <p>I chose Computer Engineering to understand computers and learn to make websites and games. Frontend development is my favorite part because I get to refine how a page reads, responds, and feels across screens.</p>
-          <p>During my on-the-job training, I built a hotel website independently. Visitors can check room availability, learn about the hotel, and get help from an AI assistant.</p>
+        </div>
+        <figure class="story-photo">
+          <img src="chloe-portrait.jpg" alt="Chloe Lane B. Jose" loading="lazy">
+        </figure>
+        <div class="story story-study">
+          <h3>From engineering to frontend</h3>
+          <p>I study Computer Engineering at Holy Angel University. I wanted to learn how computers work and how to make websites and games. Frontend is where I get to shape how a page reads and feels.</p>
+        </div>
+        <div class="story">
+          <h3>Building for hotel guests</h3>
+          <p>During on-the-job training, I built a hotel website independently. Guests can check room availability, explore hotel information, and get help from an AI assistant.</p>
+          <a href="#hotel-project">See the hotel project</a>
         </div>
       </div>
     </section>
@@ -71,15 +69,15 @@
     <section class="shell section" id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills<span>.</span></h2>
       <dl class="skills">
-        <div>
+        <div tabindex="0">
           <dt><span class="skill-symbol skill-symbol-web" aria-hidden="true"></span>Web development</dt>
           <dd><ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd>
         </div>
-        <div>
+        <div tabindex="0">
           <dt><span class="skill-symbol skill-symbol-code" aria-hidden="true">&gt;_</span>Programming</dt>
           <dd><ul><li>Python</li><li>Java</li><li>C++</li></ul></dd>
         </div>
-        <div>
+        <div tabindex="0">
           <dt><span class="skill-symbol skill-symbol-server" aria-hidden="true"></span>Backend development</dt>
           <dd><ul><li>Node.js</li><li>Django</li><li>PHP</li></ul></dd>
         </div>
@@ -88,8 +86,8 @@
 
     <section class="shell section work" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work<span>.</span></h2>
-      <div class="project-grid">
-        <article class="project">
+
+        <article class="project featured-project">
           <div class="project-preview">
             <img class="project-image" src="chloe-redesign-desktop.webp" alt="" width="1280" height="760" loading="lazy">
           </div>
@@ -100,7 +98,8 @@
             <a class="project-link" href="personal-portfolio.html">Read the case study <span class="link-arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="project hotel-project">
+      <div class="project-grid">
+        <article class="project hotel-project" id="hotel-project">
           <div class="hotel-graphic" aria-hidden="true">
             <div class="hotel-card">
               <span class="hotel-key"></span>
@@ -131,3 +130,6 @@
   </footer>
 </body>
 </html>
+
+
+
